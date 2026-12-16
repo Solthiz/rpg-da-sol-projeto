@@ -9,6 +9,7 @@ if ("IntersectionObserver" in window) {
       }
     });
   }, { threshold: 0.12 });
+
   revealItems.forEach(item => observer.observe(item));
 } else {
   revealItems.forEach(item => item.classList.add("is-visible"));
