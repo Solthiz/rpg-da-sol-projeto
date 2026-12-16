@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#d9bdd8">
+  <title>RPG da Sol — Assentos</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body class="seats-page">
+  <header class="mini-header">
+    <a class="mini-home" href="index.html" aria-label="Voltar para o início">☰</a>
+    <a class="nav-home" href="index.html">Início</a>
+    <div class="mini-orbit" aria-hidden="true"></div>
+  </header>
+
+  <main class="seat-main">
+    <div class="seat-intro reveal">
+      <p class="eyebrow">RPG da Sol · organização</p>
+      <h1>Escolha seu lugar</h1>
+      <p>Toque em um assento disponível para reservar. Os nomes são compartilhados com todos os visitantes.</p>
+    </div>
+
+    <section class="room" aria-label="Mapa interativo dos assentos">
+      <div class="door kitchen-door"><span>Porta da cozinha</span><div class="door-arc"></div></div>
+      <div class="table-wrap">
+        <button class="seat seat-1" data-seat="1" aria-label="Assento 1 disponível"><span class="seat-number">01</span><span class="seat-name"></span></button>
+        <button class="seat seat-2" data-seat="2" aria-label="Assento 2 disponível"><span class="seat-number">02</span><span class="seat-name"></span></button>
+        <button class="seat seat-3" data-seat="3" aria-label="Assento 3 disponível"><span class="seat-number">03</span><span class="seat-name"></span></button>
+        <button class="seat seat-4" data-seat="4" aria-label="Assento 4 disponível"><span class="seat-number">04</span><span class="seat-name"></span></button>
+        <button class="seat seat-5" data-seat="5" aria-label="Assento 5 disponível"><span class="seat-number">05</span><span class="seat-name"></span></button>
+
+        <div class="table">
+          <div class="table-top">Mesa</div>
+          <div class="table-bottom"><span>🎲</span><span>✧</span></div>
+        </div>
+        <div class="seat sol-seat" aria-label="Lugar reservado para Sol"><span>SOL</span><small>Reservado</small></div>
+      </div>
+      <div class="door corridor-door"><div class="door-arc"></div><span>Porta do corredor + banheiro</span></div>
+    </section>
+
+    <div class="seat-legend">
+      <span><i class="legend-dot available"></i> Disponível</span>
+      <span><i class="legend-dot taken"></i> Ocupado</span>
+      <span><i class="legend-dot host"></i> Lugar da Sol</span>
+    </div>
+    <p class="sync-status" id="sync-status" role="status">Conectando ao mapa de reservas…</p>
+    <p class="setup-hint" id="setup-hint" hidden>O mapa está em modo de demonstração. Configure o Supabase seguindo o arquivo README para compartilhar as reservas entre visitantes.</p>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-links">
+      <a href="https://www.instagram.com/soltihz?cnvx=azMzaWJycDI2ZWdm&utm_source=qr" target="_blank" rel="noopener noreferrer" aria-label="Instagram">◎</a>
+      <a href="https://dqqklodwlr.wixsite.com/aniquilacao" target="_blank" rel="noopener noreferrer" aria-label="Site">◎</a>
+    </div>
+    <p>Todos os direitos reservados a Sol Garcia</p>
+  </footer>
+
+  <div class="modal-backdrop" id="reservation-modal" hidden>
+    <section class="reservation-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <button class="modal-close" id="modal-close" aria-label="Fechar">×</button>
+      <p class="eyebrow">Reserva de assento</p>
+      <h2 id="modal-title">Esse lugar é seu?</h2>
+      <p class="modal-seat">Você selecionou o assento <strong id="selected-seat">—</strong>.</p>
+      <label for="guest-name">Como podemos chamar você?</label>
+      <input id="guest-name" type="text" maxlength="24" autocomplete="name" placeholder="Digite seu nome">
+      <p class="modal-error" id="modal-error" aria-live="polite"></p>
+      <div class="modal-actions">
+        <button class="cancel-button" id="cancel-reservation" type="button">Voltar</button>
+        <button class="confirm-button" id="confirm-reservation" type="button">Confirmar lugar</button>
+      </div>
+      <p class="modal-footnote">Ao confirmar, seu nome ficará visível para todos.</p>
+    </section>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="assets/config.js"></script>
+  <script src="assets/seats.js"></script>
+</body>
+</html>
